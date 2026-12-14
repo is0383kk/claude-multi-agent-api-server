@@ -1,6 +1,6 @@
 ---
 source_url: https://platform.claude.com/docs/en/agent-sdk/tool-search
-crawled_at: 2026-12-13 07:13:31
+crawled_at: 2026-12-14 07:17:49
 ---
 
 <!doctype html>

@@ -1,6 +1,6 @@
 ---
 source_url: https://platform.claude.com/docs/en/agent-sdk/structured-outputs
-crawled_at: 2026-12-13 07:13:39
+crawled_at: 2026-12-14 07:17:35
 ---
 
 <!doctype html>

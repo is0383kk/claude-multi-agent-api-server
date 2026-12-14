@@ -1,6 +1,6 @@
 ---
 source_url: https://platform.claude.com/docs/en/agent-sdk/subagents
-crawled_at: 2026-12-13 07:13:21
+crawled_at: 2026-12-14 07:17:40
 ---
 
 <!doctype html>

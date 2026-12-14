@@ -1,6 +1,6 @@
 ---
 source_url: https://platform.claude.com/docs/en/agent-sdk/session-storage
-crawled_at: 2026-12-13 07:13:33
+crawled_at: 2026-12-14 07:17:51
 ---
 
 <!doctype html>

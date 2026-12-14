@@ -1,6 +1,6 @@
 ---
 source_url: https://platform.claude.com/docs/en/agent-sdk/streaming-output
-crawled_at: 2026-12-13 07:13:26
+crawled_at: 2026-12-14 07:18:00
 ---
 
 <!doctype html>

@@ -1,6 +1,6 @@
 ---
 source_url: https://platform.claude.com/docs/en/agent-sdk/custom-tools
-crawled_at: 2026-12-13 07:13:52
+crawled_at: 2026-12-14 07:17:48
 ---
 
 <!doctype html>

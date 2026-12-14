@@ -1,6 +1,6 @@
 ---
 source_url: https://platform.claude.com/docs/en/agent-sdk/plugins
-crawled_at: 2026-12-13 07:13:53
+crawled_at: 2026-12-14 07:17:58
 ---
 
 <!doctype html>

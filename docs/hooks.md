@@ -1,6 +1,6 @@
 ---
 source_url: https://platform.claude.com/docs/en/agent-sdk/hooks
-crawled_at: 2026-12-13 07:13:43
+crawled_at: 2026-12-14 07:17:56
 ---
 
 <!doctype html>
