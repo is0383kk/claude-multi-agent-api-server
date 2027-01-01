@@ -8,8 +8,9 @@ import os
 from typing import Any, Dict, List, Union
 
 from claude_agent_sdk import ClaudeAgentOptions
-from fastapi import FastAPI, HTTPException, Path
+from fastapi import FastAPI, HTTPException, Path, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from models import (
     CancelResponse,
@@ -28,15 +29,34 @@ app = FastAPI(
     version="1.0.0",
 )
 
+# Allowed browser origins (comma separated). Add "null" to use examples/index.html
+# directly from the file system.
+ALLOWED_ORIGINS = [
+    o.strip()
+    for o in os.environ.get(
+        "ALLOWED_ORIGINS",
+        "http://localhost,http://127.0.0.1,http://localhost:8000,http://127.0.0.1:8000",
+    ).split(",")
+    if o.strip()
+]
+
 # Add CORS middleware
-# Note: Specify specific origins in production environment
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Specify actual origins in production
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def reject_untrusted_origins(request: Request, call_next):
+    """Reject browser requests from origins that are not explicitly allowed"""
+    origin = request.headers.get("origin")
+    if origin is not None and origin not in ALLOWED_ORIGINS:
+        return JSONResponse(status_code=403, content={"detail": "Origin not allowed"})
+    return await call_next(request)
 
 # Global session manager
 # Manages session state across the entire application
@@ -335,4 +355,4 @@ async def delete_session(
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host=os.environ.get("HOST", "127.0.0.1"), port=8000)

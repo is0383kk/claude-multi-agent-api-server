@@ -202,7 +202,7 @@ python main.py
 or
 
 ```bash
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
+uvicorn main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 # 3. Quick Start
@@ -450,7 +450,7 @@ python main.py
 または
 
 ```bash
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
+uvicorn main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 # 3. クイックスタート
